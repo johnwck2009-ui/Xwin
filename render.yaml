@@ -7,5 +7,5 @@ services:
     envVars:
       - key: BOT_TOKEN
         sync: false
-      - key: API_FOOTBALL_KEY
-        sync: false
+      - key: DB_PATH
+        value: xwin_h2h.db
