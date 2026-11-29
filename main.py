@@ -1,3 +1,4 @@
+import asyncio
 import logging
 import os
 import re
@@ -408,6 +409,12 @@ def main():
     application.add_handler(compare)
 
     logger.info("Starting XWIN H2H without external football APIs")
+    # Python 3.14 no longer creates a default event loop automatically.
+    # Set one explicitly for python-telegram-bot 21.x run_polling().
+    try:
+        asyncio.get_event_loop()
+    except RuntimeError:
+        asyncio.set_event_loop(asyncio.new_event_loop())
     application.run_polling(allowed_updates=Update.ALL_TYPES)
 
 
