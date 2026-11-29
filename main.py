@@ -1,3 +1,4 @@
+import asyncio
 import logging
 import os
 from datetime import datetime
@@ -223,7 +224,7 @@ def format_date(value: str) -> str:
 async def send_comparison(message_or_query, context, home: dict, away: dict) -> None:
     home_id, away_id = int(home["id"]), int(away["id"])
     try:
-        h2h_data, home_form_data, away_form_data = await __import__("asyncio").gather(
+        h2h_data, home_form_data, away_form_data = await asyncio.gather(
             api_get("fixtures/headtohead", {"h2h": f"{home_id}-{away_id}", "last": 10}),
             api_get("fixtures", {"team": home_id, "last": 5}),
             api_get("fixtures", {"team": away_id, "last": 5}),
