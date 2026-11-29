@@ -1,0 +1,11 @@
+services:
+  - type: worker
+    name: xwin-h2h-bot
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: API_FOOTBALL_KEY
+        sync: false
